@@ -1,0 +1,1 @@
+Welcome to the CLInvoice wiki! This mostly contains extra pieces of documentation.
