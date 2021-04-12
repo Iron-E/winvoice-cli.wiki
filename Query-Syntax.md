@@ -61,13 +61,13 @@ A valid email address.
 
 > __NOTE:__ definition may not comprise all valid email addresses, only most.
 
-* __Example:__ foo@bar.io
+* __Example:__ `foo@bar.io`
 
 ```ungram
 Email = '"' EmailPrefix '@' EmailDomain '.top_level_domain' '"'
 ```
 
-The part of an email before the '@'.
+The part of an email before the `@`.
 
 ```ungram
 EmailPrefix =
@@ -76,7 +76,7 @@ EmailPrefix =
 | (AlphabetLowercase|Integer) ('-'|'_'|'.') (AlphabetLowercase|Integer) EmailPrefix*
 ```
 
-The part of an email after the '@'.
+The part of an email after the `@`.
 
 ```ungram
 EmailDomain = (AlphabetLowercase|Integer) (AlphabetLowercase|Integer|'-')* (AlphabetLowercase|Integer)
