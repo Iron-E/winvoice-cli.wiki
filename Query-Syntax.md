@@ -18,36 +18,36 @@ A query for a `Contact`.
 
 ```ungram
 YamlContactQuery =
-Tab* 'address:literal_newline'
-YamlLocationQuery 'literal_newline'
-Tab* 'email:literal_newline'
-YamlContactQueryEmail
-Tab* 'phone:literal_newline'
-YamlContactQueryPhone
+  Tab* 'address:literal_newline'
+  YamlLocationQuery 'literal_newline'
+  Tab* 'email:literal_newline'
+  YamlContactQueryEmail
+  Tab* 'phone:literal_newline'
+  YamlContactQueryPhone
 ```
 
 A query for the `email` field of a `Contact`.
 
 ```ungram
 YamlContactQueryEmail =
-MatchAny
+  MatchAny
 | MatchCondition 'EqualTo' 'literal_newline'
-MatchValue Email
+  MatchValue Email
 | MatchCondition 'HasAll' 'literal_newline'
-MatchValue YamlEmailList
+  MatchValue YamlEmailList
 | MatchCondition 'HasAny' 'literal_newline'
-MatchValue YamlEmailList
+  MatchValue YamlEmailList
 | MatchCondition 'HasNone' 'literal_newline'
-MatchValue YamlEmailList
+  MatchValue YamlEmailList
 | MatchCondition 'InRange' 'literal_newline'
-MatchValue min:YamlEmailListItem max:YamlEmailListItem
+  MatchValue min:YamlEmailListItem max:YamlEmailListItem
 ```
 
 A list of `Email` addresses.
 
 ```ungram
 YamlEmailList =
-'[]'
+  '[]'
 | YamlEmailListItem YamlEmailListItem*
 ```
 
@@ -61,22 +61,22 @@ A valid email address.
 
 > __NOTE:__ definition may not comprise all valid email addresses, only most.
 
-* __Example:__ `foo@bar.io`
+* __Example:__ foo@bar.io
 
 ```ungram
 Email = '"' EmailPrefix '@' EmailDomain '.top_level_domain' '"'
 ```
 
-The part of an email before the `@`.
+The part of an email before the '@'.
 
 ```ungram
 EmailPrefix =
-AlphabetLowercase EmailPrefix*
+  AlphabetLowercase EmailPrefix*
 | Integer EmailPrefix*
 | (AlphabetLowercase|Integer) ('-'|'_'|'.') (AlphabetLowercase|Integer) EmailPrefix*
 ```
 
-The part of an email after the `@`.
+The part of an email after the '@'.
 
 ```ungram
 EmailDomain = (AlphabetLowercase|Integer) (AlphabetLowercase|Integer|'-')* (AlphabetLowercase|Integer)
@@ -86,24 +86,24 @@ A query for the `phone` field of a `Contact`.
 
 ```ungram
 YamlContactQueryPhone =
-MatchAny
+  MatchAny
 | MatchCondition 'EqualTo' 'literal_newline'
-MatchValue Phone
+  MatchValue Phone
 | MatchCondition 'HasAll' 'literal_newline'
-MatchValue YamlPhoneList
+  MatchValue YamlPhoneList
 | MatchCondition 'HasAny' 'literal_newline'
-MatchValue YamlPhoneList
+  MatchValue YamlPhoneList
 | MatchCondition 'HasNone' 'literal_newline'
-MatchValue YamlPhoneList
+  MatchValue YamlPhoneList
 | MatchCondition 'InRange' 'literal_newline'
-MatchValue min:YamlPhoneListItem max:YamlPhoneListItem
+  MatchValue min:YamlPhoneListItem max:YamlPhoneListItem
 ```
 
 A list of `Phone` numbers.
 
 ```ungram
 YamlPhoneList =
-'[]'
+  '[]'
 | YamlPhoneListItem YamlPhoneListItem*
 ```
 
