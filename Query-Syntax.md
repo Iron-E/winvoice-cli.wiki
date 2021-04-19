@@ -405,9 +405,9 @@ Date = Year '-' Month '-' Day
 
 A combination of `Hour`, `Minute`, and `Second` (e.g. 21:30:00 for 9:30PM).
 
+Also includes an offset to allow accounting for different timezones (e.g. -04:00 for EST)
+
 ```ungram
-///
-/// Also includes an offset to allow accounting for different timezones (e.g. -04:00 for EST)
 Time = Hour ':' Minute ':' Second '-' offset_hour:Hour ':' offset_minute:Minute
 ```
 
