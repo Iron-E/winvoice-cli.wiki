@@ -196,7 +196,7 @@ YamlExpenseQuery =
 A query for the `ExpenseCategory` type.
 
 ```ungram
-YamlExpenseCategoryQuery =
+YamlExpenseQueryCategory =
   MatchAny
 | MatchCondition 'EqualTo' 'literal_newline'
   MatchValue ExpenseCategory
