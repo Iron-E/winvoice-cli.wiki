@@ -179,6 +179,63 @@ EmployeeStatus =
 | 'Representative'
 ```
 
+### `Expense`s
+
+A query for an `Expense`.
+
+```ungram
+YamlExpenseQuery =
+  Tab* 'category:literal_newline'
+  YamlExpenseQueryCategory
+  Tab* 'cost:literal_newline'
+  YamlMoneyQuery
+  Tab* 'description:literal_newline'
+  YamlStringQuery
+```
+
+A query for the `ExpenseCategory` type.
+
+```ungram
+YamlExpenseCategoryQuery =
+  MatchAny
+| MatchCondition 'EqualTo' 'literal_newline'
+  MatchValue ExpenseCategory
+| MatchCondition 'HasAll' 'literal_newline'
+  MatchValue YamlExpenseCategoryList
+| MatchCondition 'HasAny' 'literal_newline'
+  MatchValue YamlExpenseCategoryList
+| MatchCondition 'HasNone' 'literal_newline'
+  MatchValue YamlExpenseCategoryList
+| MatchCondition 'InRange' 'literal_newline'
+  MatchValue min:YamlExpenseCategoryListItem max:YamlExpenseCategoryListItem
+```
+
+A list of `ExpenseCategory`.
+
+```ungram
+YamlExpenseCategoryList =
+  '[]'
+| YamlExpenseCategoryListItem YamlExpenseCategoryListItem*
+```
+
+An item in a list of `ExpenseCategory`.
+
+```ungram
+YamlExpenseCategoryListItem = 'literal_newline' OneOrMoreTab '- ' ExpenseCategory
+```
+
+The category of an `Expense`.
+
+```ungram
+ExpenseCategory =
+  'Food'
+| 'Item'
+| 'Other'
+| 'Service'
+| 'Software'
+| 'Travel'
+```
+
 ### `Invoice`s
 
 A query for an `Invoice`.
@@ -188,46 +245,7 @@ YamlInvoiceQuery =
   Tab* 'date:literal_newline'
   YamlInvoiceDateQuery 'literal_newline'
   Tab* 'hourly' '_' 'rate:literal_newline'
-  YamlInvoiceQueryHourlyRate
-```
-
-A query for the `hourly_rate` field of an `Invoice`.
-
-```ungram
-YamlInvoiceQueryHourlyRate =
-  MatchAny
-| MatchCondition 'EqualTo' 'literal_newline'
-  MatchValue Money
-| MatchCondition 'HasAll' 'literal_newline'
-  MatchValue YamlMoneyList
-| MatchCondition 'HasAny' 'literal_newline'
-  MatchValue YamlMoneyList
-| MatchCondition 'HasNone' 'literal_newline'
-  MatchValue YamlMoneyList
-| MatchCondition 'InRange' 'literal_newline'
-  MatchValue min:YamlMoneyListItem max:YamlMoneyListItem
-```
-
-A list of `Money`
-
-```ungram
-YamlMoneyList =
-  '[]'
-| YamlMoneyListItem YamlMoneyListItem*
-```
-
-An item in a list of `Money`.
-
-```ungram
-YamlMoneyListItem = 'literal_newline' OneOrMoreTab '- ' Money
-```
-
-An `amount` of some `currency` according to ISO-4217 currency codes.
-
-```ungram
-Money =
-  Tab* 'amount: "' Integer Integer* ('.' Integer Integer)? '"literal_newline'
-  Tab* 'currency: iso_4217'
+  YamlMoneyQuery
 ```
 
 #### `InvoiceDate`s
@@ -326,10 +344,14 @@ A query for a `Timesheet`.
 YamlTimesheetQuery =
   Tab* 'employee:literal_newline'
   YamlEmployeeQuery
+  Tab* 'expenses:literal_newline'
+  YamlExpenseQuery
   Tab* 'time' '_' 'begin:literal_newline'
   YamlDateTimeQuery 'literal_newline'
   Tab* 'time' '_' 'end:literal_newline'
   YamlOptionalDateTimeQuery
+  Tab* 'work' '_' 'notes:literal_newline'
+  YamlStringQuery
 ```
 
 ## Other
@@ -488,6 +510,47 @@ A value for a `MatchCondition`. Not needed for `MatchAny`.
 
 ```ungram
 MatchValue = OneOrMoreTab 'value: '
+```
+
+### `Money`
+
+A query for some amount of a currency.
+
+```ungram
+YamlMoneyQuery =
+  MatchAny
+| MatchCondition 'EqualTo' 'literal_newline'
+  MatchValue Money
+| MatchCondition 'HasAll' 'literal_newline'
+  MatchValue YamlMoneyList
+| MatchCondition 'HasAny' 'literal_newline'
+  MatchValue YamlMoneyList
+| MatchCondition 'HasNone' 'literal_newline'
+  MatchValue YamlMoneyList
+| MatchCondition 'InRange' 'literal_newline'
+  MatchValue min:YamlMoneyListItem max:YamlMoneyListItem
+```
+
+A list of `Money`
+
+```ungram
+YamlMoneyList =
+  '[]'
+| YamlMoneyListItem YamlMoneyListItem*
+```
+
+An item in a list of `Money`.
+
+```ungram
+YamlMoneyListItem = 'literal_newline' OneOrMoreTab '- ' Money
+```
+
+An `amount` of some `currency` according to ISO-4217 currency codes.
+
+```ungram
+Money =
+  Tab* 'amount: "' Integer Integer* ('.' Integer Integer)? '"literal_newline'
+  Tab* 'currency: iso_4217'
 ```
 
 ### `String`s
