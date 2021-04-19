@@ -590,7 +590,7 @@ Any string literal.
 
 ```ungram
 String =
-  '"' 'literal_character'* '"'
+  '"' 'literal_char'* '"'
 | (Integer|'literal_letter') (Integer|'literal_letter')*
 ```
 
@@ -642,11 +642,11 @@ YamlUuidListItem = 'literal_newline' OneOrMoreTab '- ' Uuid
 A universally-unique identifier.
 
 ```ungram
-Uuid = '"' UuidCharacter UuidCharacter UuidCharacter UuidCharacter UuidCharacter UuidCharacter UuidCharacter UuidCharacter '-' UuidCharacter UuidCharacter UuidCharacter UuidCharacter '-' UuidCharacter UuidCharacter UuidCharacter UuidCharacter '-' UuidCharacter UuidCharacter UuidCharacter UuidCharacter '-' UuidCharacter UuidCharacter UuidCharacter UuidCharacter UuidCharacter UuidCharacter UuidCharacter UuidCharacter UuidCharacter UuidCharacter UuidCharacter UuidCharacter '"'
+Uuid = '"' UuidChar UuidChar UuidChar UuidChar UuidChar UuidChar UuidChar UuidChar '-' UuidChar UuidChar UuidChar UuidChar '-' UuidChar UuidChar UuidChar UuidChar '-' UuidChar UuidChar UuidChar UuidChar '-' UuidChar UuidChar UuidChar UuidChar UuidChar UuidChar UuidChar UuidChar UuidChar UuidChar UuidChar UuidChar '"'
 ```
 
 A character which is part of some `Uuid`.
 
 ```ungram
-UuidCharacter = AlphabetLowercase | Integer
+UuidChar = AlphabetLowercase | Integer
 ```
