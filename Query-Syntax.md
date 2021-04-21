@@ -555,35 +555,19 @@ Money =
 
 ### `String`s
 
-A query for the `String` type.
+A query for the `String` type. For `literal_regex`, see [this documentation](https://docs.rs/regex#syntax).
+
+> __Note:__ the argument for `Contains` is case insensitive.
 
 ```ungram
 YamlStringQuery =
   MatchAny
 | MatchCondition 'EqualTo' 'literal_newline'
   MatchValue String
-| MatchCondition 'HasAll' 'literal_newline'
-  MatchValue YamlStringList
-| MatchCondition 'HasAny' 'literal_newline'
-  MatchValue YamlStringList
-| MatchCondition 'HasNone' 'literal_newline'
-  MatchValue YamlStringList
-| MatchCondition 'InRange' 'literal_newline'
-  MatchValue min:YamlStringListItem max:YamlStringListItem
-```
-
-A list of `String`s.
-
-```ungram
-YamlStringList =
-  '[]'
-| YamlStringListItem YamlStringListItem*
-```
-
-An item in a list of `String`s.
-
-```ungram
-YamlStringListItem = 'literal_newline' OneOrMoreTab '- ' String
+| MatchCondition 'Contains' 'literal_newline'
+  MatchValue String
+| MatchCondition 'Regex' 'literal_newline'
+  MatchValue '"literal_regex"'
 ```
 
 Any string literal.
