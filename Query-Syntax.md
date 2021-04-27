@@ -17,44 +17,57 @@ Definitions for how high-level queries should be composed.
 A query for a `Contact`.
 
 ```ungram
-YamlContactQuery =
-  Tab* 'address:literal_newline'
-  YamlLocationQuery 'literal_newline'
-  Tab* 'email:literal_newline'
-  YamlContactQueryEmail
-  Tab* 'phone:literal_newline'
-  YamlContactQueryPhone
+ContactQuery =
+  'address:literal_newline'
+  LocationQuery 'literal_newline'
+  'email:literal_newline'
+  ContactQueryEmail
+  'phone:literal_newline'
+  ContactQueryPhone
 ```
 
 A query for the `email` field of a `Contact`.
 
 ```ungram
-YamlContactQueryEmail =
-  MatchAny
+ContactQueryEmail =
+| MatchCondition 'And' 'literal_newline'
+  MatchValue 'literal_newline'
+  ('- ' ContactQueryEmail)*
+| MatchAny
 | MatchCondition 'EqualTo' 'literal_newline'
   MatchValue Email
+| MatchCondition 'GreaterThan' 'literal_newline'
+  MatchValue Email
 | MatchCondition 'HasAll' 'literal_newline'
-  MatchValue YamlEmailList
+  MatchValue EmailList
 | MatchCondition 'HasAny' 'literal_newline'
-  MatchValue YamlEmailList
+  MatchValue EmailList
 | MatchCondition 'HasNone' 'literal_newline'
-  MatchValue YamlEmailList
+  MatchValue EmailList
 | MatchCondition 'InRange' 'literal_newline'
-  MatchValue min:YamlEmailListItem max:YamlEmailListItem
+  MatchValue min:EmailListItem max:EmailListItem
+| MatchCondition 'LessThan' 'literal_newline'
+  MatchValue Email
+| MatchCondition 'Not' 'literal_newline'
+  MatchValue 'literal_newline'
+  ContactQueryEmail
+| MatchCondition 'Or' 'literal_newline'
+  MatchValue 'literal_newline'
+  ('- ' ContactQueryEmail)*
 ```
 
 A list of `Email` addresses.
 
 ```ungram
-YamlEmailList =
+EmailList =
   '[]'
-| YamlEmailListItem YamlEmailListItem*
+| EmailListItem EmailListItem*
 ```
 
 An item in a list of `Email` addresses.
 
 ```ungram
-YamlEmailListItem = 'literal_newline' OneOrMoreTab '- ' Email
+EmailListItem = 'literal_newline' '- ' Email
 ```
 
 A valid email address.
@@ -85,32 +98,45 @@ EmailDomain = (AlphabetLowercase|Integer) (AlphabetLowercase|Integer|'-')* (Alph
 A query for the `phone` field of a `Contact`.
 
 ```ungram
-YamlContactQueryPhone =
-  MatchAny
+ContactQueryPhone =
+| MatchCondition 'And' 'literal_newline'
+  MatchValue 'literal_newline'
+  ('- ' ContactQueryPhone)*
+| MatchAny
 | MatchCondition 'EqualTo' 'literal_newline'
   MatchValue Phone
+| MatchCondition 'GreaterThan' 'literal_newline'
+  MatchValue Phone
 | MatchCondition 'HasAll' 'literal_newline'
-  MatchValue YamlPhoneList
+  MatchValue PhoneList
 | MatchCondition 'HasAny' 'literal_newline'
-  MatchValue YamlPhoneList
+  MatchValue PhoneList
 | MatchCondition 'HasNone' 'literal_newline'
-  MatchValue YamlPhoneList
+  MatchValue PhoneList
 | MatchCondition 'InRange' 'literal_newline'
-  MatchValue min:YamlPhoneListItem max:YamlPhoneListItem
+  MatchValue min:PhoneListItem max:PhoneListItem
+| MatchCondition 'LessThan' 'literal_newline'
+  MatchValue Phone
+| MatchCondition 'Not' 'literal_newline'
+  MatchValue 'literal_newline'
+  ContactQueryPhone
+| MatchCondition 'Or' 'literal_newline'
+  MatchValue 'literal_newline'
+  ('- ' ContactQueryPhone)*
 ```
 
 A list of `Phone` numbers.
 
 ```ungram
-YamlPhoneList =
+PhoneList =
   '[]'
-| YamlPhoneListItem YamlPhoneListItem*
+| PhoneListItem PhoneListItem*
 ```
 
 An item in a list of `Phone` numbers.
 
 ```ungram
-YamlPhoneListItem = 'literal_newline' OneOrMoreTab '- ' Phone
+PhoneListItem = 'literal_newline' '- ' Phone
 ```
 
 A standard phone number. Contains an optional country code (e.g. 1-555-627-5309 or 555-627-5309).
@@ -124,50 +150,63 @@ Phone = '"' (Integer Integer* '-')? Integer Integer Integer '-' Integer Integer 
 A query for an `Employee`.
 
 ```ungram
-YamlEmployeeQuery =
-  Tab* 'contact' '_' 'info:literal_newline'
-  YamlContactQuery 'literal_newline'
-  Tab* 'id:literal_newline'
-  YamlUuidQuery 'literal_newline'
-  Tab* 'organization:literal_newline'
-  YamlOrganizationQuery 'literal_newline'
-  Tab* 'person:literal_newline'
-  YamlPersonQuery 'literal_newline'
-  Tab* 'title:literal_newline'
-  YamlStringQuery 'literal_newline'
-  Tab* 'status:literal_newline'
-  YamlEmployeeStatusQuery
+EmployeeQuery =
+  'contact' '_' 'info:literal_newline'
+  ContactQuery 'literal_newline'
+  'id:literal_newline'
+  UuidQuery 'literal_newline'
+  'organization:literal_newline'
+  OrganizationQuery 'literal_newline'
+  'person:literal_newline'
+  PersonQuery 'literal_newline'
+  'title:literal_newline'
+  StringQuery 'literal_newline'
+  'status:literal_newline'
+  EmployeeStatusQuery
 ```
 
 A query for the `EmployeeStatus` type.
 
 ```ungram
-YamlEmployeeStatusQuery =
-  MatchAny
+EmployeeStatusQuery =
+| MatchCondition 'And' 'literal_newline'
+  MatchValue 'literal_newline'
+  ('- ' EmployeeStatusQuery)*
+| MatchAny
 | MatchCondition 'EqualTo' 'literal_newline'
   MatchValue EmployeeStatus
+| MatchCondition 'GreaterThan' 'literal_newline'
+  MatchValue EmployeeStatus
 | MatchCondition 'HasAll' 'literal_newline'
-  MatchValue YamlEmployeeStatusList
+  MatchValue EmployeeStatusList
 | MatchCondition 'HasAny' 'literal_newline'
-  MatchValue YamlEmployeeStatusList
+  MatchValue EmployeeStatusList
 | MatchCondition 'HasNone' 'literal_newline'
-  MatchValue YamlEmployeeStatusList
+  MatchValue EmployeeStatusList
 | MatchCondition 'InRange' 'literal_newline'
-  MatchValue min:YamlEmployeeStatusListItem max:YamlEmployeeStatusListItem
+  MatchValue min:EmployeeStatusListItem max:EmployeeStatusListItem
+| MatchCondition 'LessThan' 'literal_newline'
+  MatchValue EmployeeStatus
+| MatchCondition 'Not' 'literal_newline'
+  MatchValue 'literal_newline'
+  EmployeeStatusQuery
+| MatchCondition 'Or' 'literal_newline'
+  MatchValue 'literal_newline'
+  ('- ' EmployeeStatusQuery)*
 ```
 
 A list of `EmployeeStatus`.
 
 ```ungram
-YamlEmployeeStatusList =
+EmployeeStatusList =
   '[]'
-| YamlEmployeeStatusListItem YamlEmployeeStatusListItem*
+| EmployeeStatusListItem EmployeeStatusListItem*
 ```
 
 An item in a list of `EmployeeStatus`.
 
 ```ungram
-YamlEmployeeStatusListItem = 'literal_newline' OneOrMoreTab '- ' EmployeeStatus
+EmployeeStatusListItem = 'literal_newline' '- ' EmployeeStatus
 ```
 
 The status of an `Employee`.
@@ -184,44 +223,57 @@ EmployeeStatus =
 A query for an `Expense`.
 
 ```ungram
-YamlExpenseQuery =
-  Tab* 'category:literal_newline'
-  YamlExpenseQueryCategory
-  Tab* 'cost:literal_newline'
-  YamlMoneyQuery
-  Tab* 'description:literal_newline'
-  YamlStringQuery
+ExpenseQuery =
+  'category:literal_newline'
+  ExpenseQueryCategory
+  'cost:literal_newline'
+  MoneyQuery
+  'description:literal_newline'
+  StringQuery
 ```
 
 A query for the `ExpenseCategory` type.
 
 ```ungram
-YamlExpenseQueryCategory =
-  MatchAny
+ExpenseQueryCategory =
+| MatchCondition 'And' 'literal_newline'
+  MatchValue 'literal_newline'
+  ('- ' ExpenseCategoryQuery)*
+| MatchAny
 | MatchCondition 'EqualTo' 'literal_newline'
   MatchValue ExpenseCategory
+| MatchCondition 'GreaterThan' 'literal_newline'
+  MatchValue ExpenseCategory
 | MatchCondition 'HasAll' 'literal_newline'
-  MatchValue YamlExpenseCategoryList
+  MatchValue ExpenseCategoryList
 | MatchCondition 'HasAny' 'literal_newline'
-  MatchValue YamlExpenseCategoryList
+  MatchValue ExpenseCategoryList
 | MatchCondition 'HasNone' 'literal_newline'
-  MatchValue YamlExpenseCategoryList
+  MatchValue ExpenseCategoryList
 | MatchCondition 'InRange' 'literal_newline'
-  MatchValue min:YamlExpenseCategoryListItem max:YamlExpenseCategoryListItem
+  MatchValue min:ExpenseCategoryListItem max:ExpenseCategoryListItem
+| MatchCondition 'LessThan' 'literal_newline'
+  MatchValue ExpenseCategory
+| MatchCondition 'Not' 'literal_newline'
+  MatchValue 'literal_newline'
+  ExpenseCategoryQuery
+| MatchCondition 'Or' 'literal_newline'
+  MatchValue 'literal_newline'
+  ('- ' ExpenseCategoryQuery)*
 ```
 
 A list of `ExpenseCategory`.
 
 ```ungram
-YamlExpenseCategoryList =
+ExpenseCategoryList =
   '[]'
-| YamlExpenseCategoryListItem YamlExpenseCategoryListItem*
+| ExpenseCategoryListItem ExpenseCategoryListItem*
 ```
 
 An item in a list of `ExpenseCategory`.
 
 ```ungram
-YamlExpenseCategoryListItem = 'literal_newline' OneOrMoreTab '- ' ExpenseCategory
+ExpenseCategoryListItem = 'literal_newline' '- ' ExpenseCategory
 ```
 
 The category of an `Expense`.
@@ -241,11 +293,11 @@ ExpenseCategory =
 A query for an `Invoice`.
 
 ```ungram
-YamlInvoiceQuery =
-  Tab* 'date:literal_newline'
-  YamlInvoiceDateQuery 'literal_newline'
-  Tab* 'hourly' '_' 'rate:literal_newline'
-  YamlMoneyQuery
+InvoiceQuery =
+  'date:literal_newline'
+  InvoiceDateQuery 'literal_newline'
+  'hourly' '_' 'rate:literal_newline'
+  MoneyQuery
 ```
 
 #### `InvoiceDate`s
@@ -253,11 +305,11 @@ YamlInvoiceQuery =
 A query for the date of an `Invoice`.
 
 ```ungram
-YamlInvoiceDateQuery =
-  Tab* 'issued:literal_newline'
-  YamlDateTimeQuery 'literal_newline'
-  Tab* 'paid:literal_newline'
-  YamlOptionalDateTimeQuery
+InvoiceDateQuery =
+  'issued:literal_newline'
+  DateTimeQuery 'literal_newline'
+  'paid:literal_newline'
+  OptionalDateTimeQuery
 ```
 
 ### `Job`s
@@ -265,23 +317,23 @@ YamlInvoiceDateQuery =
 A query for a `Job`.
 
 ```ungram
-YamlJobQuery =
-  Tab* 'client:literal_newline'
-  YamlOrganizationQuery 'literal_newline'
-  Tab* 'date' '_' 'open:literal_newline'
-  YamlOptionalDateTimeQuery 'literal_newline'
-  Tab* 'date' '_' 'close:literal_newline'
-  YamlDateTimeQuery 'literal_newline'
-  Tab* 'id:literal_newline'
-  YamlUuidQuery 'literal_newline'
-  Tab* 'invoice:literal_newline'
-  YamlInvoiceQuery 'literal_newline'
-  Tab* 'notes:literal_newline'
-  YamlStringQuery 'literal_newline'
-  Tab* 'objectives:literal_newline'
-  YamlStringQuery 'literal_newline'
-  Tab* 'timesheets:literal_newline'
-  YamlTimesheetQuery
+JobQuery =
+  'client:literal_newline'
+  OrganizationQuery 'literal_newline'
+  'date' '_' 'open:literal_newline'
+  OptionalDateTimeQuery 'literal_newline'
+  'date' '_' 'close:literal_newline'
+  DateTimeQuery 'literal_newline'
+  'id:literal_newline'
+  UuidQuery 'literal_newline'
+  'invoice:literal_newline'
+  InvoiceQuery 'literal_newline'
+  'notes:literal_newline'
+  StringQuery 'literal_newline'
+  'objectives:literal_newline'
+  StringQuery 'literal_newline'
+  'timesheets:literal_newline'
+  TimesheetQuery
 ```
 
 ### `Location`s
@@ -289,13 +341,13 @@ YamlJobQuery =
 A query for a `Location`.
 
 ```ungram
-YamlLocationQuery =
-  Tab* 'id:literal_newline'
-  YamlUuidQuery 'literal_newline'
-  Tab* 'outer:literal_newline'
-  YamlLocationQueryOuter 'literal_newline'
-  Tab* 'name:literal_newline'
-  YamlStringQuery
+LocationQuery =
+  'id:literal_newline'
+  UuidQuery 'literal_newline'
+  'outer:literal_newline'
+  LocationQueryOuter 'literal_newline'
+  'name:literal_newline'
+  StringQuery
 ```
 
 A query for the `outer` `Location` of some `Location`.
@@ -303,11 +355,11 @@ A query for the `outer` `Location` of some `Location`.
 > __Example:__ _Arizona_ is the `outer` `Location` of _Phoenix_.
 
 ```ungram
-YamlLocationQueryOuter =
+LocationQueryOuter =
   MatchAny
 | MatchCondition 'None'
 | MatchCondition 'Some' 'literal_newline'
-  YamlLocationQuery
+  LocationQuery
 ```
 
 ### `Organization`s
@@ -316,11 +368,11 @@ A query for an `Organization`.
 
 ```ungram
 TomlOrganizationQuery =
-  Tab* 'id:literal_newline'
+  'id:literal_newline'
   TomlUuidQuery 'literal_newline'
-  Tab* 'location:literal_newline'
+  'location:literal_newline'
   TomlLocationQuery
-  Tab* 'name:literal_newline'
+  'name:literal_newline'
   TomlStringQuery
 ```
 
@@ -329,11 +381,11 @@ TomlOrganizationQuery =
 A query for a `Person`.
 
 ```ungram
-YamlPersonQuery =
-  Tab* 'id:literal_newline'
-  YamlUuidQuery 'literal_newline'
-  Tab* 'name:literal_newline'
-  YamlStringQuery
+PersonQuery =
+  'id:literal_newline'
+  UuidQuery 'literal_newline'
+  'name:literal_newline'
+  StringQuery
 ```
 
 ### `Timesheet`s
@@ -341,17 +393,17 @@ YamlPersonQuery =
 A query for a `Timesheet`.
 
 ```ungram
-YamlTimesheetQuery =
-  Tab* 'employee:literal_newline'
-  YamlEmployeeQuery
-  Tab* 'expenses:literal_newline'
-  YamlExpenseQuery
-  Tab* 'time' '_' 'begin:literal_newline'
-  YamlDateTimeQuery 'literal_newline'
-  Tab* 'time' '_' 'end:literal_newline'
-  YamlOptionalDateTimeQuery
-  Tab* 'work' '_' 'notes:literal_newline'
-  YamlStringQuery
+TimesheetQuery =
+  'employee:literal_newline'
+  EmployeeQuery
+  'expenses:literal_newline'
+  ExpenseQuery
+  'time' '_' 'begin:literal_newline'
+  DateTimeQuery 'literal_newline'
+  'time' '_' 'end:literal_newline'
+  OptionalDateTimeQuery
+  'work' '_' 'notes:literal_newline'
+  StringQuery
 ```
 
 ## Other
@@ -363,32 +415,45 @@ Definitions for how other types of data should be composed.
 A query for the `DateTime` type.
 
 ```ungram
-YamlDateTimeQuery =
-  MatchAny
+DateTimeQuery =
+| MatchCondition 'And' 'literal_newline'
+  MatchValue 'literal_newline'
+  ('- ' DateTimeQuery)*
+| MatchAny
 | MatchCondition 'EqualTo' 'literal_newline'
   MatchValue DateTime
+| MatchCondition 'GreaterThan' 'literal_newline'
+  MatchValue DateTime
 | MatchCondition 'HasAll' 'literal_newline'
-  MatchValue YamlDateTimeList
+  MatchValue DateTimeList
 | MatchCondition 'HasAny' 'literal_newline'
-  MatchValue YamlDateTimeList
+  MatchValue DateTimeList
 | MatchCondition 'HasNone' 'literal_newline'
-  MatchValue YamlDateTimeList
+  MatchValue DateTimeList
 | MatchCondition 'InRange' 'literal_newline'
-  MatchValue min:YamlDateTimeListItem max:YamlDateTimeListItem
+  MatchValue min:DateTimeListItem max:DateTimeListItem
+| MatchCondition 'LessThan' 'literal_newline'
+  MatchValue DateTime
+| MatchCondition 'Not' 'literal_newline'
+  MatchValue 'literal_newline'
+  DateTimeQuery
+| MatchCondition 'Or' 'literal_newline'
+  MatchValue 'literal_newline'
+  ('- ' DateTimeQuery)*
 ```
 
 A list of `DateTime`.
 
 ```ungram
-YamlDateTimeList =
+DateTimeList =
   '[]'
-| YamlDateTimeListItem YamlDateTimeListItem*
+| DateTimeListItem DateTimeListItem*
 ```
 
 An item in a list of `DateTime`.
 
 ```ungram
-YamlDateTimeListItem = 'literal_newline' OneOrMoreTab '- ' DateTime
+DateTimeListItem = 'literal_newline' '- ' DateTime
 ```
 
 A combination of `Date` and `Time`. The fields are separated by a literal 'T'.
@@ -456,32 +521,45 @@ Second = Minute
 A query for the `OptionalDateTime` type.
 
 ```ungram
-YamlOptionalDateTimeQuery =
-  MatchAny
+OptionalDateTimeQuery =
+| MatchCondition 'And' 'literal_newline'
+  MatchValue 'literal_newline'
+  ('- ' OptionalDateTimeQuery)*
+| MatchAny
 | MatchCondition 'EqualTo' 'literal_newline'
   MatchValue OptionalDateTime
+| MatchCondition 'GreaterThan' 'literal_newline'
+  MatchValue OptionalDateTime
 | MatchCondition 'HasAll' 'literal_newline'
-  MatchValue YamlOptionalDateTimeList
+  MatchValue OptionalDateTimeList
 | MatchCondition 'HasAny' 'literal_newline'
-  MatchValue YamlOptionalDateTimeList
+  MatchValue OptionalDateTimeList
 | MatchCondition 'HasNone' 'literal_newline'
-  MatchValue YamlOptionalDateTimeList
+  MatchValue OptionalDateTimeList
 | MatchCondition 'InRange' 'literal_newline'
-  MatchValue min:YamlOptionalDateTimeListItem max:YamlOptionalDateTimeListItem
+  MatchValue min:OptionalDateTimeListItem max:OptionalDateTimeListItem
+| MatchCondition 'LessThan' 'literal_newline'
+  MatchValue OptionalDateTime
+| MatchCondition 'Not' 'literal_newline'
+  MatchValue 'literal_newline'
+  OptionalDateTimeQuery
+| MatchCondition 'Or' 'literal_newline'
+  MatchValue 'literal_newline'
+  ('- ' OptionalDateTimeQuery)*
 ```
 
 A list of `OptionalDateTime`.
 
 ```ungram
-YamlOptionalDateTimeList =
+OptionalDateTimeList =
   '[]'
-| YamlOptionalDateTimeListItem YamlOptionalDateTimeListItem*
+| OptionalDateTimeListItem OptionalDateTimeListItem*
 ```
 
 An item in a list of `OptionalDateTime`.
 
 ```ungram
-YamlOptionalDateTimeListItem = 'literal_newline' OneOrMoreTab '- ' OptionalDateTime
+OptionalDateTimeListItem = 'literal_newline' '- ' OptionalDateTime
 ```
 
 A `DateTime` which can either be null (`~`) or a value.
@@ -503,13 +581,13 @@ MatchAny = MatchCondition 'Any'
 A condition for a `Match`
 
 ```ungram
-MatchCondition = OneOrMoreTab 'condition: '
+MatchCondition = 'condition: '
 ```
 
 A value for a `MatchCondition`. Not needed for `MatchAny`.
 
 ```ungram
-MatchValue = OneOrMoreTab 'value: '
+MatchValue = 'value: '
 ```
 
 ### `Money`
@@ -517,40 +595,53 @@ MatchValue = OneOrMoreTab 'value: '
 A query for some amount of a currency.
 
 ```ungram
-YamlMoneyQuery =
-  MatchAny
+MoneyQuery =
+| MatchCondition 'And' 'literal_newline'
+  MatchValue 'literal_newline'
+  ('- ' MoneyQuery)*
+| MatchAny
 | MatchCondition 'EqualTo' 'literal_newline'
   MatchValue Money
+| MatchCondition 'GreaterThan' 'literal_newline'
+  MatchValue Money
 | MatchCondition 'HasAll' 'literal_newline'
-  MatchValue YamlMoneyList
+  MatchValue MoneyList
 | MatchCondition 'HasAny' 'literal_newline'
-  MatchValue YamlMoneyList
+  MatchValue MoneyList
 | MatchCondition 'HasNone' 'literal_newline'
-  MatchValue YamlMoneyList
+  MatchValue MoneyList
 | MatchCondition 'InRange' 'literal_newline'
-  MatchValue min:YamlMoneyListItem max:YamlMoneyListItem
+  MatchValue min:MoneyListItem max:MoneyListItem
+| MatchCondition 'LessThan' 'literal_newline'
+  MatchValue Money
+| MatchCondition 'Not' 'literal_newline'
+  MatchValue 'literal_newline'
+  MoneyQuery
+| MatchCondition 'Or' 'literal_newline'
+  MatchValue 'literal_newline'
+  ('- ' MoneyQuery)*
 ```
 
 A list of `Money`
 
 ```ungram
-YamlMoneyList =
+MoneyList =
   '[]'
-| YamlMoneyListItem YamlMoneyListItem*
+| MoneyListItem MoneyListItem*
 ```
 
 An item in a list of `Money`.
 
 ```ungram
-YamlMoneyListItem = 'literal_newline' OneOrMoreTab '- ' Money
+MoneyListItem = 'literal_newline' '- ' Money
 ```
 
 An `amount` of some `currency` according to ISO-4217 currency codes.
 
 ```ungram
 Money =
-  Tab* 'amount: "' Integer Integer* ('.' Integer Integer)? '"literal_newline'
-  Tab* 'currency: iso_4217'
+  'amount: "' Integer Integer* ('.' Integer Integer)? '"literal_newline'
+  'currency: iso_4217'
 ```
 
 ### `String`s
@@ -560,15 +651,25 @@ A query for the `String` type. For `literal_regex`, see [this documentation](htt
 > __Note:__ the argument for `Contains` is case insensitive.
 
 ```ungram
-YamlStringQuery =
-  MatchAny
+StringQuery =
+| MatchCondition 'And' 'literal_newline'
+  MatchValue 'literal_newline'
+  ('- ' StringQuery)*
+| MatchAny
 | MatchCondition 'EqualTo' 'literal_newline'
   MatchValue String
 | MatchCondition 'Contains' 'literal_newline'
   MatchValue String
+| MatchCondition 'Not' 'literal_newline'
+  MatchValue 'literal_newline'
+  StringQuery
+| MatchCondition 'Or' 'literal_newline'
+  MatchValue 'literal_newline'
+  ('- ' StringQuery)*
 | MatchCondition 'Regex' 'literal_newline'
   MatchValue '"literal_regex"'
 ```
+
 
 Any string literal.
 
@@ -580,47 +681,52 @@ String =
 
 ### `Tab`s
 
-```ungram
-OneOrMoreTab = Tab Tab*
-```
-
 YAML doesn't like literal tabs. Use spaces!
-
-```ungram
-Tab = '  '
-```
 
 ### `Uuid`s
 
 A query for the `Uuid` type.
 
 ```ungram
-YamlUuidQuery =
-  MatchAny
+UuidQuery =
+| MatchCondition 'And' 'literal_newline'
+  MatchValue 'literal_newline'
+  ('- ' UuidQuery)*
+| MatchAny
 | MatchCondition 'EqualTo' 'literal_newline'
   MatchValue Uuid
+| MatchCondition 'GreaterThan' 'literal_newline'
+  MatchValue Uuid
 | MatchCondition 'HasAll' 'literal_newline'
-  MatchValue YamlUuidList
+  MatchValue UuidList
 | MatchCondition 'HasAny' 'literal_newline'
-  MatchValue YamlUuidList
+  MatchValue UuidList
 | MatchCondition 'HasNone' 'literal_newline'
-  MatchValue YamlUuidList
+  MatchValue UuidList
 | MatchCondition 'InRange' 'literal_newline'
-  MatchValue min:YamlUuidListItem max:YamlUuidListItem
+  MatchValue min:UuidListItem max:UuidListItem
+| MatchCondition 'LessThan' 'literal_newline'
+  MatchValue Uuid
+| MatchCondition 'Not' 'literal_newline'
+  MatchValue 'literal_newline'
+  UuidQuery
+| MatchCondition 'Or' 'literal_newline'
+  MatchValue 'literal_newline'
+  ('- ' UuidQuery)*
 ```
 
 A list of `Uuid`s.
 
 ```ungram
-YamlUuidList =
+UuidList =
   '[]'
-| YamlUuidListItem YamlUuidListItem*
+| UuidListItem UuidListItem*
 ```
 
 An item in a list of `Uuid`s.
 
 ```ungram
-YamlUuidListItem = 'literal_newline' OneOrMoreTab '- ' Uuid
+UuidListItem = 'literal_newline' '- ' Uuid
 ```
 
 A universally-unique identifier.
