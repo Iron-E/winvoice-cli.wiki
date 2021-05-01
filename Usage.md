@@ -2,11 +2,11 @@
 
 ## Index
 
-1. [Introduction](TODO_LINK)
-2. [Configuration](TODO_LINK)
-3. [Data Entry](TODO_LINK)
-4. [Using Data](TODO_LINK)
-5. [Logging Work Hours](TODO_LINK)
+1. [Introduction](https://github.com/Iron-E/clinvoice/wiki/Usage#introduction)
+2. [Configuration](https://github.com/Iron-E/clinvoice/wiki/Usage#configuration)
+3. [Data Entry](https://github.com/Iron-E/clinvoice/wiki/Usage#data-entry)
+4. [Using Data](https://github.com/Iron-E/clinvoice/wiki/Usage#using-data)
+5. [Logging Work Hours](https://github.com/Iron-E/clinvoice/wiki/Usage#logging-work-hours)
 
 ## Introduction
 
@@ -50,7 +50,7 @@ The following example shows how to create [this](https://goo.gl/maps/btyA6LaUuyC
 
 > #### Note
 >
-> In this example, the first argument ('North America') is treated as an outermost `Location`. To create a location inside of a `Location` which has already been made (e.g. 'Arizona', after running this snippet) use `clinvoice retrieve location --create-inner`. This command is covered injdepth in [another section](TODO_LINK).
+> In this example, the first argument ('North America') is treated as an outermost `Location`. To create a location inside of a `Location` which has already been made (e.g. 'Arizona', after running this snippet) use `clinvoice retrieve location --create-inner`. This command is covered injdepth in [another section](https://github.com/Iron-E/clinvoice/wiki/Usage#locations-1).
 
 ```sh
 clinvoice create location 'North America' 'United States' Arizona Phoenix '2600 West Camelback Road'
