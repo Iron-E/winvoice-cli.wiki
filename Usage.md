@@ -50,7 +50,7 @@ The following example shows how to create [this](https://goo.gl/maps/btyA6LaUuyC
 
 > #### Note
 >
-> In this example, the first argument ('North America') is treated as an outermost `Location`. To create a location inside of a `Location` which has already been made (e.g. 'Arizona', after running this snippet) use `clinvoice retrieve location --create-inner`. This command is covered injdepth in [another section](https://github.com/Iron-E/clinvoice/wiki/Usage#locations-1).
+> In this example, the first argument ('North America') is treated as an outermost `Location`. To create a location inside of a `Location` which has already been made (e.g. 'Arizona', after running this snippet) use `clinvoice retrieve location --create-inner`. This command is covered in [another section](https://github.com/Iron-E/clinvoice/wiki/Usage#locations-1).
 
 ```sh
 clinvoice create location 'North America' 'United States' Arizona Phoenix '2600 West Camelback Road'
