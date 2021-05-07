@@ -44,6 +44,12 @@ A query for the `email` field of a `Contact`.
 
 ```ungram
 ContactQueryEmail =
+| MatchCondition 'AllGreaterThan' 'literal_newline'
+  MatchValue Email
+| MatchCondition 'AllInRange' 'literal_newline'
+  MatchValue min:EmailListItem max:EmailListItem
+| MatchCondition 'AllLessThan' 'literal_newline'
+  MatchValue Email
 | MatchCondition 'And' 'literal_newline'
   MatchValue 'literal_newline'
   ('- ' ContactQueryEmail)*
@@ -113,6 +119,12 @@ A query for the `phone` field of a `Contact`.
 
 ```ungram
 ContactQueryPhone =
+| MatchCondition 'AllGreaterThan' 'literal_newline'
+  MatchValue Phone
+| MatchCondition 'AllInRange' 'literal_newline'
+  MatchValue min:PhoneListItem max:PhoneListItem
+| MatchCondition 'AllLessThan' 'literal_newline'
+  MatchValue Phone
 | MatchCondition 'And' 'literal_newline'
   MatchValue 'literal_newline'
   ('- ' ContactQueryPhone)*
@@ -227,6 +239,12 @@ A query for the `EmployeeStatus` type.
 
 ```ungram
 EmployeeStatusQuery =
+| MatchCondition 'AllGreaterThan' 'literal_newline'
+  MatchValue EmployeeStatus
+| MatchCondition 'AllInRange' 'literal_newline'
+  MatchValue min:EmployeeStatusListItem max:EmployeeStatusListItem
+| MatchCondition 'AllLessThan' 'literal_newline'
+  MatchValue EmployeeStatus
 | MatchCondition 'And' 'literal_newline'
   MatchValue 'literal_newline'
   ('- ' EmployeeStatusQuery)*
@@ -358,6 +376,12 @@ A query for the `ExpenseCategory` type.
 
 ```ungram
 ExpenseQueryCategory =
+| MatchCondition 'AllGreaterThan' 'literal_newline'
+  MatchValue ExpenseCategory
+| MatchCondition 'AllInRange' 'literal_newline'
+  MatchValue min:ExpenseCategoryListItem max:ExpenseCategoryListItem
+| MatchCondition 'AllLessThan' 'literal_newline'
+  MatchValue ExpenseCategory
 | MatchCondition 'And' 'literal_newline'
   MatchValue 'literal_newline'
   ('- ' ExpenseCategoryQuery)*
@@ -965,6 +989,12 @@ A query for the `DateTime` type.
 
 ```ungram
 DateTimeQuery =
+| MatchCondition 'AllGreaterThan' 'literal_newline'
+  MatchValue DateTime
+| MatchCondition 'AllInRange' 'literal_newline'
+  MatchValue min:DateTimeListItem max:DateTimeListItem
+| MatchCondition 'AllLessThan' 'literal_newline'
+  MatchValue DateTime
 | MatchCondition 'And' 'literal_newline'
   MatchValue 'literal_newline'
   ('- ' DateTimeQuery)*
@@ -1071,6 +1101,12 @@ A query for the `OptionalDateTime` type.
 
 ```ungram
 OptionalDateTimeQuery =
+| MatchCondition 'AllGreaterThan' 'literal_newline'
+  MatchValue OptionalDateTime
+| MatchCondition 'AllInRange' 'literal_newline'
+  MatchValue min:OptionalDateTimeListItem max:OptionalDateTimeListItem
+| MatchCondition 'AllLessThan' 'literal_newline'
+  MatchValue OptionalDateTime
 | MatchCondition 'And' 'literal_newline'
   MatchValue 'literal_newline'
   ('- ' OptionalDateTimeQuery)*
@@ -1163,6 +1199,12 @@ A query for some amount of a currency.
 
 ```ungram
 MoneyQuery =
+| MatchCondition 'AllGreaterThan' 'literal_newline'
+  MatchValue Money
+| MatchCondition 'AllInRange' 'literal_newline'
+  MatchValue min:MoneyListItem max:MoneyListItem
+| MatchCondition 'AllLessThan' 'literal_newline'
+  MatchValue Money
 | MatchCondition 'And' 'literal_newline'
   MatchValue 'literal_newline'
   ('- ' MoneyQuery)*
@@ -1258,6 +1300,12 @@ A query for the `Uuid` type.
 
 ```ungram
 UuidQuery =
+| MatchCondition 'AllGreaterThan' 'literal_newline'
+  MatchValue Uuid
+| MatchCondition 'AllInRange' 'literal_newline'
+  MatchValue min:UuidListItem max:UuidListItem
+| MatchCondition 'AllLessThan' 'literal_newline'
+  MatchValue Uuid
 | MatchCondition 'And' 'literal_newline'
   MatchValue 'literal_newline'
   ('- ' UuidQuery)*
