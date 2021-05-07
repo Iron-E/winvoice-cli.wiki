@@ -10,7 +10,21 @@ If you are looking for other definitions on this page, use `Ctrl+F` (or `Command
 
 ## Queries
 
-Definitions for how high-level queries should be composed.
+Definitions for how high-level queries should be composed. There are several key points to consider when writing the queries:
+
+* The labels (e.g. `address:`) may appear in any order. They appear here in the order which they are exported, but switching them around is valid as well.
+	```yaml
+	# This:
+	---
+	foo: Bar
+	bar: Foo
+
+	# Is the same as this:
+	---
+	bar: Foo
+	foo: Bar
+	```
+* Items which are not present default to the `Any` condition. Thus, if you wish to save a query for repeated use you may remove the `condition: Any` items in order to increase readability.
 
 ### `Contact` Information
 
