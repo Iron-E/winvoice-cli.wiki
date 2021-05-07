@@ -145,6 +145,50 @@ A standard phone number. Contains an optional country code (e.g. 1-555-627-5309 
 Phone = '"' (Integer Integer* '-')? Integer Integer Integer '-' Integer Integer Integer '-' Integer Integer Integer Integer '"'
 ```
 
+#### Examples
+
+<details>
+<summary>The default</summary>
+
+<pre lang="yaml">
+---
+address:
+  id:
+    condition: Any
+  outer:
+    condition: Any
+  name:
+    condition: Any
+email:
+  condition: Any
+phone:
+  condition: Any
+</pre>
+</details>
+
+<details>
+<summary>All 1-800 (toll) numbers, or emails with a ProtonMail domain, or addresses in Ohio</summary>
+
+<pre lang="yaml">
+---
+address:
+  outer:
+    condition: Some
+    name:
+      condition: EqualTo
+      value: United States
+  name:
+    condition: EqualTo
+    value: Ohio
+email:
+  condition: Contains
+  value: "@protonmail.com"
+phone:
+  condition: Regex
+  value: ^(1-)?800-
+</pre>
+</details>
+
 ### `Employee`s
 
 A query for an `Employee`.
@@ -218,6 +262,70 @@ EmployeeStatus =
 | 'Representative'
 ```
 
+#### Examples
+
+<details>
+<summary>The default</summary>
+
+<pre lang="yaml">
+---
+contact_info:
+  address:
+    id:
+      condition: Any
+    outer:
+      condition: Any
+    name:
+      condition: Any
+  email:
+    condition: Any
+  phone:
+    condition: Any
+id:
+  condition: Any
+organization:
+  id:
+    condition: Any
+  location:
+    id:
+      condition: Any
+    outer:
+      condition: Any
+    name:
+      condition: Any
+  name:
+    condition: Any
+person:
+  id:
+    condition: Any
+  name:
+    condition: Any
+title:
+  condition: Any
+status:
+  condition: Any
+</pre>
+</details>
+
+<details>
+<summary>All representative <code>Employee</code>s of "Foo" organization in Japan</summary>
+
+<pre lang="yaml">
+---
+organization:
+  location:
+    name:
+      condition: EqualTo
+      value: Japan
+  name:
+    condition: EqualTo
+    value: Foo
+status:
+  condition: EqualTo
+  value: Representative
+</pre>
+</details>
+
 ### `Expense`s
 
 A query for an `Expense`.
@@ -288,29 +396,105 @@ ExpenseCategory =
 | 'Travel'
 ```
 
+#### Examples
+
+<details>
+<summary>The default</summary>
+
+<pre lang="yaml">
+---
+category:
+  condition: Any
+cost:
+  condition: Any
+description:
+  condition: Any
+</pre>
+</details>
+
+<details>
+<summary>All "Food" or "Item" related <code>Expense</code>s with a cost between \$10 and \$100</summary>
+
+<pre lang="yaml">
+---
+category:
+  condition: HasAny
+  value:
+      - Food
+      - Item
+cost:
+  condition: InRange
+  value:
+    - amount: "10.00"
+      currency: USD
+    - amount: "100.00"
+      currency: USD
+</pre>
+</details>
+
 ### `Invoice`s
 
 A query for an `Invoice`.
 
 ```ungram
 InvoiceQuery =
-  'date:literal_newline'
-  InvoiceDateQuery 'literal_newline'
+  'issued:literal_newline'
+  OptionalDateTimeQuery 'literal_newline'
+  'paid:literal_newline'
+  OptionalDateTimeQuery
   'hourly' '_' 'rate:literal_newline'
   MoneyQuery
 ```
 
-#### `InvoiceDate`s
+#### Examples
 
-A query for the date of an `Invoice`.
+<details>
+<summary>The default</summary>
 
-```ungram
-InvoiceDateQuery =
-  'issued:literal_newline'
-  DateTimeQuery 'literal_newline'
-  'paid:literal_newline'
-  OptionalDateTimeQuery
-```
+<pre lang="yaml">
+---
+issued:
+  condition: Any
+paid:
+  condition: Any
+hourly_rate:
+  condition: Any
+</pre>
+</details>
+
+<details>
+<summary>All <code>Invoice</code>s which has been issued but not paid</summary>
+
+<blockquote>
+	<h5>Note</h5>
+	With CLInvoice, it is not possible to pay an invoice without issuing it first.
+</blockquote>
+
+<pre lang="yaml">
+---
+issued:
+  condition: Not
+  value:
+    condition: EqualTo
+    value: ~
+paid:
+  condition: EqualTo
+  value: ~
+</pre>
+</details>
+
+<details>
+<summary>All <code>Invoice</code>s which have an hourly rate of \$20.00 or more</summary>
+
+<pre lang="yaml">
+---
+hourly_rate:
+  condition: GreaterThan
+  value:
+    amount: "20.00"
+    currency: USD
+</pre>
+</details>
 
 ### `Job`s
 
@@ -335,6 +519,151 @@ JobQuery =
   'timesheets:literal_newline'
   TimesheetQuery
 ```
+
+#### Examples
+
+<details>
+<summary>The default</summary>
+<pre lang="yaml">
+---
+client:
+  id:
+    condition: Any
+  location:
+    id:
+      condition: Any
+    outer:
+      condition: Any
+    name:
+      condition: Any
+  name:
+    condition: Any
+date_close:
+  condition: Any
+date_open:
+  condition: Any
+id:
+  condition: Any
+invoice:
+  issued:
+    condition: Any
+  paid:
+    condition: Any
+  hourly_rate:
+    condition: Any
+notes:
+  condition: Any
+objectives:
+  condition: Any
+timesheets:
+  employee:
+    contact_info:
+      address:
+        id:
+          condition: Any
+        outer:
+          condition: Any
+        name:
+          condition: Any
+      email:
+        condition: Any
+      phone:
+        condition: Any
+    id:
+      condition: Any
+    organization:
+      id:
+        condition: Any
+      location:
+        id:
+          condition: Any
+        outer:
+          condition: Any
+        name:
+          condition: Any
+      name:
+        condition: Any
+    person:
+      id:
+        condition: Any
+      name:
+        condition: Any
+    title:
+      condition: Any
+    status:
+      condition: Any
+  expenses:
+    category:
+      condition: Any
+    cost:
+      condition: Any
+    description:
+      condition: Any
+  time_begin:
+    condition: Any
+  time_end:
+    condition: Any
+  work_notes:
+    condition: Any
+</pre>
+</details>
+
+<details>
+<summary>All <code>Job</code>s which were closed in quarter 4 of the past 5 years</summary>
+
+<pre lang="yaml">
+---
+date_close:
+  condition: Or
+  value:
+    - condition: InRange
+      value:
+        - "2020-09-01T00:00:00"
+        - "2020-12-31T11:59:59"
+    - condition: InRange
+      value:
+        - "2019-09-01T00:00:00"
+        - "2020-12-31T11:59:59"
+    - condition: InRange
+      value:
+        - "2018-09-01T00:00:00"
+        - "2020-12-31T11:59:59"
+    - condition: InRange
+      value:
+        - "2017-09-01T00:00:00"
+        - "2020-12-31T11:59:59"
+    - condition: InRange
+      value:
+        - "2016-09-01T00:00:00"
+        - "2020-12-31T11:59:59"
+    - condition: InRange
+      value:
+        - "2015-09-01T00:00:00"
+        - "2020-12-31T11:59:59"
+</pre>
+</details>
+
+<details>
+<summary>All unclosed <code>Job</code>s which has not been worked on in more than 3 days</summary>
+
+<pre lang="yaml">
+---
+date_close:
+  condition: EqualTo
+  value: ~
+timesheets:
+  time_end:
+    condition: AllLessThan
+    value: "2021-04-25T11:59:59"
+</pre>
+</details>
+
+<details>
+<summary>All <code>Job</code>s for client <code>Organization</code>s in the Canada <code>Location</code> which mentions "fun" in the objective</summary>
+
+<pre lang="yaml">
+</pre>
+</details>
 
 ### `Location`s
 
@@ -362,6 +691,45 @@ LocationQueryOuter =
   LocationQuery
 ```
 
+#### Examples
+
+<details>
+<summary>The default</summary>
+
+<pre lang="yaml">
+---
+id:
+  condition: Any
+outer:
+  condition: Any
+name:
+  condition: Any
+</pre>
+</details>
+
+<details>
+<summary>All <code>Location</code>s with no outer <code>Location</code> (i.e. "Earth", a country, or a continent depending on the setup)</summary>
+
+<pre lang="yaml">
+---
+outer:
+  condition: None
+</pre>
+</details>
+
+<details>
+<summary>All <code>Location</code>s inside of "Yemen"</summary>
+
+<pre lang="yaml">
+---
+outer:
+  condition: Some
+  name:
+    condition: EqualTo
+    value: Yemen
+</pre>
+</details>
+
 ### `Organization`s
 
 A query for an `Organization`.
@@ -376,6 +744,50 @@ TomlOrganizationQuery =
   TomlStringQuery
 ```
 
+#### Examples
+
+<details>
+<summary>The default</summary>
+
+<pre lang="yaml">
+---
+id:
+  condition: Any
+location:
+  id:
+    condition: Any
+  outer:
+    condition: Any
+  name:
+    condition: Any
+name:
+  condition: Any
+</pre>
+</details>
+
+<details>
+<summary>All (of several) fast food <code>Organization</code>s around the world</summary>
+
+<pre lang="yaml">
+---
+name:
+  condition: Regex
+  value: "(McDonald|Wendy|Arby|Long John Silver|Denny)'s"
+</pre>
+</details>
+
+<details>
+<summary>All <code>Organization</code>s in "Zimbabwe"</summary>
+
+<pre lang="yaml">
+---
+location:
+  name:
+    condition: EqualTo
+    value: Zimbabwe
+</pre>
+</details>
+
 ### `Person`s
 
 A query for a `Person`.
@@ -387,6 +799,31 @@ PersonQuery =
   'name:literal_newline'
   StringQuery
 ```
+
+#### Examples
+
+<details>
+<summary>The default</summary>
+
+<pre lang="yaml">
+---
+id:
+  condition: Any
+name:
+  condition: Any
+</pre>
+</details>
+
+<details>
+<summary>All <code>Person</code>s with a name containing "John" (e.g. "Johnson", "Johnathan")</summary>
+
+<pre lang="yaml">
+---
+name:
+  condition: Contains
+  value: John
+</pre>
+</details>
 
 ### `Timesheet`s
 
@@ -405,6 +842,104 @@ TimesheetQuery =
   'work' '_' 'notes:literal_newline'
   StringQuery
 ```
+
+#### Examples
+
+<details>
+<summary>The default</summary>
+
+<pre lang="yaml">
+---
+employee:
+  contact_info:
+    address:
+      id:
+        condition: Any
+      outer:
+        condition: Any
+      name:
+        condition: Any
+    email:
+      condition: Any
+    phone:
+      condition: Any
+  id:
+    condition: Any
+  organization:
+    id:
+      condition: Any
+    location:
+      id:
+        condition: Any
+      outer:
+        condition: Any
+      name:
+        condition: Any
+    name:
+      condition: Any
+  person:
+    id:
+      condition: Any
+    name:
+      condition: Any
+  title:
+    condition: Any
+  status:
+    condition: Any
+expenses:
+  category:
+    condition: Any
+  cost:
+    condition: Any
+  description:
+    condition: Any
+time_begin:
+  condition: Any
+time_end:
+  condition: Any
+work_notes:
+  condition: Any
+</pre>
+</details>
+
+<details>
+<summary>All <code>Timesheet</code>s which have have no set end time</summary>
+
+<pre lang="yaml">
+---
+time_end:
+  condition: EqualTo
+  value: ~
+</pre>
+</details>
+
+<details>
+<summary>All <code>Timesheet</code>s from <code>Employee</code>s of the "Suzuki" <code>Organization</code> in the "Japan" <code>Location</code></summary>
+
+<pre lang="yaml">
+---
+employee:
+  organization:
+    location:
+      name:
+        condition: EqualTo
+        value: Japan
+    name:
+      condition: EqualTo
+      value: Suzuki
+</pre>
+</details>
+
+<details>
+<summary>All <code>Timesheet</code>s mentioning work done on a server</summary>
+
+<pre lang="yaml">
+---
+work_notes:
+  condition: Contains
+  value: server
+</pre>
+</details>
 
 ## Other
 
@@ -636,7 +1171,7 @@ An item in a list of `Money`.
 MoneyListItem = 'literal_newline' '- ' Money
 ```
 
-An `amount` of some `currency` according to ISO-4217 currency codes.
+An amount of some currency according to ISO-4217 currency codes.
 
 ```ungram
 Money =
@@ -648,7 +1183,9 @@ Money =
 
 A query for the `String` type. For `literal_regex`, see [this documentation](https://docs.rs/regex#syntax).
 
-> __Note:__ the argument for `Contains` is case insensitive.
+> #### Note
+>
+> The argument for `Contains` is case insensitive.
 
 ```ungram
 StringQuery =
