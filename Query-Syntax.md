@@ -1127,7 +1127,25 @@ A `Match` for anything.
 MatchAny = MatchCondition 'Any'
 ```
 
-A condition for a `Match`
+A condition for a `Match`. Below is a table of the `Match` conditions and their function:
+
+| Condition        | Matches When                                                                     |
+|:-----------------|:---------------------------------------------------------------------------------|
+| `AllGreaterThan` | All elements in a set are `GreaterThan` the specified value.                     |
+| `AllInRange`     | All elements in a set are `InRange` of the specified value.                      |
+| `AllLessThan`    | All elements in a set are `LessThan` the specified value.                        |
+| `And`            | All operations in list of operations also match (e.g. `Contains` AND `EqualTo`). |
+| `Any`            | Always matches.                                                                  |
+| `Contains`       | A given String contains the specified String case-insensitively.                 |
+| `EqualTo`        | A value is the specified value.                                                  |
+| `GreaterThan`    | A value is greater than another specified value.                                 |
+| `HasAll`         | A set is a superset of the specified set of values.                              |
+| `HasAny`         | A set is not disjoint to the specified set of values.                            |
+| `InRange`        | A value is in range of the specified values.                                     |
+| `LessThan`       | A value is less than the specified value.                                        |
+| `Not`            | Another operation did not match (e.g. NOT `EqualTo`)                             |
+| `Or`             | Any operation in list of operations match (e.g. `Contains` OR `EqualTo`).        |
+| `Regex`          | A `String` matches the [regular expression](https://docs.rs/regex#syntax).       |
 
 ```ungram
 MatchCondition = 'condition: '
