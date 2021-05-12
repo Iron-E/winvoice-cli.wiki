@@ -161,35 +161,39 @@ It can be left up to the reader's interpretation whether the Graphic Designer po
 
 ## Using Data
 
-==TODO:== reword to be less in-ordery
+This section covers how data which is already present in the CLInvoice system can be interacted with in various ways. All of these operations are facilitated through the retrieval of data using queries, which is done with the `clinvoice retrieve` command. It is recommended to skim through the [query syntax][queries] documentation before continuing with the rest of the section. Execute `clinvoice help retrieve` to learn more about the different options available to you during retrievals.
 
-Before, we were entering data into the CLInvoice system. Now we must understand how to find what was entered (or else, why enter it at all?).
+> ### Note
+>
+> By default, `clinvoice retrieve -d`/`--delete` will prevent deleting any information which is being referenced by other information. The `clinvoice retrieve -c`/`--cascade` option disables this.
+>
+> For example, [this job][entry-jobs] references ["Acme Hostpial"][entry-organizations] and thus `clinvoice retrieve -d organization` would not delete ["Acme Hostpial"][entry-organization]. One must `clinvoice retrieve -d job` [the job][entry-jobs] first. However, you use `clinvoice retrieve -cd organization` on ["Acme Hospital"][entry-organization] it will delete ["Acme Hostpital"][entry-organization], its `Employees`, <u>and</u> any `Job`s for which it is the client.
 
 ### `Location`s
 
-==TODO:== `clinvoice retrieve location`
-
-### `Organization`s
-
-==TODO:== `clinvoice retrieve organization`
-
-### `Person`s
-
-==TODO:== `clinvoice retrieve person`
+==TODO:== `clinvoice retrieve location --create-inner`
 
 ### `Employee`s
 
-==TODO:== `clinvoice retrieve employee`
+==TODO:== `clinvoice retrieve employee --set-default`
+==TODO:== `clinvoice retrieve employee --default`
 
 ### `Job`s
 
-==TODO:== `clinvoice retrieve job`
+==TODO:== `clinvoice retrieve job --close`
+==TODO:== `clinvoice retrieve job --export`
 
 ## Logging Work Hours
 
-Now that we have an example `Job` open, we must log some work on it.
+This section discusses how to create `Timesheet`s for `Job`s. [This `Job`][entry-jobs] will be used to demonstrate.
 
-==TODO:== `clinvoice time`
+In CLInvoice, `Timesheet`s are used to track what work was done on a `Job`, at what time, and for how long. This is used to generate details reports, and calculate the amount owed when exporting `Job`s. Several things are done automatically by CLInvoice, which alleviate common complaints that users have with other time tracking software:
+
+* The start and end time are automatically set using `clinvoice time start` and `clinvoice time stop`, and rounded to the nearest [interval][readme] from the config.
+	* This prevents having to remember what time work was performed during, and round up or down to the client's preference.
+* CLInvoice prompts the user for what work was done immediately after finishing.
+	* This removes any chance of not remembering exactly what was done, which would invalidate most of the use in having detailed reports.
+* TODO: more advantages
 
 [config]: https://github.com/Iron-E/clinvoice/wiki/Usage#configuration
 [entry-employees]: https://github.com/Iron-E/clinvoice/wiki/Usage#employees
@@ -205,7 +209,5 @@ Now that we have an example `Job` open, we must log some work on it.
 [using-employees]: https://github.com/Iron-E/clinvoice/wiki/Usage#employees-1
 [using-jobs]: https://github.com/Iron-E/clinvoice/wiki/Usage#jobs-1
 [using-locations]: https://github.com/Iron-E/clinvoice/wiki/Usage#locations-1
-[using-organizations]: https://github.com/Iron-E/clinvoice/wiki/Usage#organizations-1
-[using-persons]: https://github.com/Iron-E/clinvoice/wiki/Usage#persons-1
 [using]: https://github.com/Iron-E/clinvoice/wiki/Usage#using-data
 [working]: https://github.com/Iron-E/clinvoice/wiki/Usage#logging-work-hours
