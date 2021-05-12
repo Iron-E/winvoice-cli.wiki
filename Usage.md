@@ -2,23 +2,23 @@
 
 ## Index
 
-1. [Introduction](https://github.com/Iron-E/clinvoice/wiki/Usage#introduction)
-2. [Configuration](https://github.com/Iron-E/clinvoice/wiki/Usage#configuration)
-3. [Data Entry](https://github.com/Iron-E/clinvoice/wiki/Usage#data-entry)
-4. [Using Data](https://github.com/Iron-E/clinvoice/wiki/Usage#using-data)
-5. [Logging Work Hours](https://github.com/Iron-E/clinvoice/wiki/Usage#logging-work-hours)
+1. [Introduction][intro]
+2. [Configuration][config]
+3. [Data Entry][entry]
+4. [Using Data][using]
+5. [Logging Work Hours][working]
 
 ## Introduction
 
 CLInvoice can be used to record work which is done by any numbers of `Employee`s in an effort to complete `Jobs` for `Organization`s. When each `Job` is complete, the user may export it in order to send it directly to the client `Organization`.
 
-Below is a step-by-step guide to show how one can go from having no data in the CLInvoice system, to exporting a `Job` for a client.
+It is encouraged to read the following sections in order, but it is not necessary. They will bring new users from having no data in the CLInvoice system, to exporting a `Job` for their client.
 
 ## Configuration
 
-The first step to using CLInvoice is to configure it. Before any data can be entered or retrieved, one must edit their configuration file so that CLInvoice knows where to load and save things. An overview of the configuration file can be found on the [README](https://github.com/Iron-E/clinvoice/blob/master/README.md#configuration), and a comprehensive overview of supported storage adapters can be found later in this section.
+CLInvoice should be configured before use, so that it has knowledge of which `store`s to use. An overview of the configuration file can be found on the [README][readme], and a comprehensive overview of supported storage adapters can be found later in this section.
 
-To edit the config file, run `clinvoice config`. For more information on this operation, run `clinvoice help config`.
+To edit the config file, run `clinvoice config`. A default will be generated if none is detected. For more information on this operation, run `clinvoice help config`.
 
 ### Adapters
 
@@ -34,11 +34,11 @@ adapter = 'Bincode'
 path = # path on local computer where files should be stored; e.g. "$HOME/Documents/CLInvoice"
 ```
 
-Then, one can either set the default `store` to "foo" or use the `-s` option (e.g. `clinvoice -s foo create employee`) to use it.
+Then, one can either set the default `store` to "foo" or use the `-s` option (e.g. `clinvoice -s foo create employee`) to use it. To learn how to set the default `store`, see the [README][readme].
 
 ## Data Entry
 
-The second step to using CLInvoice is to enter data which will be tracked by the program. There are a number of commands which help you do this— for an overview run `clinvoice help create`.
+As stated previously, CLInvoice's purpose is to record information about `Job`s. However, in order to create a `Job` several other pieces of information have to be created first. The following section gives instruction on how to interact with CLInvoice to record information related to `Job`s. To see more information about these operations, run `clinvoice help create`.
 
 ### `Location`s
 
@@ -48,47 +48,120 @@ It is important to note that `Location`s are stored hierarchically. Therefore, e
 
 The following example shows how to create [this](https://goo.gl/maps/btyA6LaUuyC9Xehq8) location:
 
-> #### Note
+> #### Tip
 >
-> In this example, the first argument ('North America') is treated as an outermost `Location`. To create a location inside of a `Location` which has already been made (e.g. 'Arizona', after running this snippet) use `clinvoice retrieve location --create-inner`. This command is covered in [another section](https://github.com/Iron-E/clinvoice/wiki/Usage#locations-1).
+> In this example, the first argument ('North America') is treated as an outermost `Location`. To create a location inside of a `Location` which has already been made (e.g. 'Arizona', after running this snippet) use `clinvoice retrieve location --create-inner`. This command is covered in [another section][using-locations].
 
 ```sh
-clinvoice create location 'North America' 'United States' Arizona Phoenix '2600 West Camelback Road'
+clinvoice create location '2600 West Camelback Road' Phoenix Arizona 'United States' 'North America'
 ```
 
-Later on, we can search for "West Camelback Road" to set it as the `Location` for an `Organization`.
+Other operations allow for "West Camelback Road" to be searched for, such as to set it as the location of an `Organization`.
 
 ### `Organization`s
 
-TODO `clinvoice create organization`
+In the CLInvoice system, `Organization`s serve two purposes:
 
-### `Person`s
+1. They are clients for `Job`s.
+2. They hire `Employee`s (who work on `Job`s for other client `Organization`s).
 
-Before we can create an `Employee` for our new `Organization`, we must create a `Person` to represent it. The reason that CLInvoice distinguishes between a `Person` and an `Employee` is that we wish to be able to track whether some `Employee` of one `Organization` is the same person who is working at another `Organization`. Without an underlying `Person` record to identify the `Employee`, it would not be possible to tell if two `Employee`s simply had the same name or were really the same.
+One `Organization` may serve both purposes (they may act as a client while their `Employee`s work on `Job`s). One `Organization` can even open a `Job`, set themselves as the client, and assign their own `Employee`s to do the work— if required.
 
-This enables us to query the employment history of individuals, as well as track people's current contact information down if they need to be asked any questions about previous work.
+To create an operation, one can run `clinvoice create organization`. See `clinvoice help create organization` for more information about this operation.
+
+To create a fictional truck manufacturer named "Acme Hospital", run the following command:
+
+```sh
+clinvoice create organization 'Acme Hospital'
+```
+
+If reading the sections on this page in order, it is not assumed that you have any knowledge of how to fill this out yet. You may accept the default by closing the editor that popped up. After, select ["2600 West Camelback Road, Phoenix, Arizona, United States, North America"][entry-locations] from the list to assign it as the `Location` of "Acme Hospital".
 
 > #### Note
 >
-> Because there is not identifying information for each `Person` in the CLInvoice system, it is recommended that `Organization`s issue each `Employee` their UUID (or otherwise track this information somehow). The information tracked about people through this system is purposefully sparse.
+> Queries are covered in the [Query Syntax][queries] wiki page, and a brief tutorial is given in the [Using Data][using] section of this guide.
 
-We can create `Person`s with `clinvoice create person`. For more information about this operation, see `clinvoice help create person`.
-
-==TODO: write guide==
-
-### `Employee`s
-
-Now that we have created an `Organization` and a `Person`, we can create an `Employee` which references them. This is done with the `clinvoice create employee` command. For more information, see `clinvoice help create employee`.
-
-==TODO: write guide==
+> #### Tip
+>
+> The reason to query during `clinvoice create` is to filter large amounts of data. By allowing the you to filter your results, you will be able to much more quickly find what you need.
 
 ### `Job`s
 
-Before creating a `Job`, you should go back and create one more `Organization` to be our client in this example. After doing so, we may create a `Job`. This is done with the `clinvoice create job` command. See `clinvoice help create job` for more information.
+Creating a `Job` is done with the `clinvoice create job` command. When first creating a job, only a few pieces of information are solicited. Data such as the work done, notes, and invoice send date are acquired later. See `clinvoice help create job` for more information.
 
-==TODO: write guide==
+The following command creates a `Job` for the ["Acme Hospital"][entry-organizations]. It keeps track of costs in USD, so that exporting the `Job` will show what is owed of the ["Acme Hospital"][entry-organizations] in their native currency.
+
+> #### Note
+>
+> The `-c <currency>` option is only required if the currency you want to open the `Job` with is different than the default currency.
+
+```sh
+clinvoice create job -c USD 25
+```
+
+Upon entering this command, a prompt will appear to query the client `Organization`. The selected `Organization` will be sent the exported `Job` when it is closed.
+
+> #### Note
+>
+> `Job`s track which `Organization`s have worked on them based on which `Employee`s submit `Timesheet`s.
+
+The second prompt is to enter the objectives which should be completed by the time the `Job` is closed. For example, one may outline steps which need to be taken to create an advertisement, add a feature to preexisting software, or ship goods from a warehouse. To illustrate, this `Job` will create posters for ["Acme Hospital"][entry-organizaitons]'s new MRI machine.
+
+```markdown
+> TODO
+```
+
+### `Person`s
+
+The previous section showed how to create a `Job`. This `Job`'s client was ["Acme Hospital"][entry-organizations], and the objective of the `Job` was to create posters for the hospital. Before any work can be done on the `Job`, an `Employee` must be created to do the work.
+
+Each `Employee` in the CLInvoice system is represented by an underlying `Person`. The reason that CLInvoice distinguishes between a `Person` and an `Employee` is enable tracking whether some `Employee` of one `Organization` is the same person who is working at another `Organization`. Without an underlying `Person` record to identify the `Employee`, it would not be possible to tell if two `Employee`s simply had the same name or were really the same. This enables us to query the employment history of individuals, as well as track people's current contact information down if they need to be asked any questions about previous work.
+
+> #### Tip
+>
+> Because there isn't much identifying information for each `Person` in the CLInvoice system, it is recommended that `Organization`s issue each `Employee` their UUID (or otherwise track this information somehow). The information tracked about people through this system is purposefully sparse.
+
+Creating a `Person` is done with `clinvoice create person`. For more information about this operation, see `clinvoice help create person`. For example, a new `Person` named "Reggie Pineda" can be created with the following command:
+
+```sh
+clinvoice create person 'Reggie Pineda'
+```
+
+### `Employee`s
+
+==TODO:== reword to be less in-ordery
+
+`Employee`s can be created with the `clinvoice create employee` command. The operation requires at least one `Organization` and `Person` before execution. With each command, prompts will appear to query and select the `Person` which is represented by the `Employee` and the `Organization` where they work. For more information, see `clinvoice help create employee`.
+
+The previous sections on this page have only established [one `Organization`][entry-organizations]. To show how multiple `Organizations` interact on a `Job`, another `Organization` must be created so that this `Employee` can work for them:
+
+```sh
+clinvoice create organization 'Unblockable Advertising'
+```
+
+The ["2600 West Camelback Road, Phoenix, Arizona, United States, North America"][entry-locations] `Location` will be set to the place of business for this `Organization` as well.
+
+The following command can be used to create a Graphic Designer:
+
+```sh
+clinvoice create employee 'Graphic Designer'
+```
+
+Three prompts will appear for this command. The first is for the `Person` represented by the `Employee`— ["Reggie Pineda"][entry-persons] can be selected. The second is for which `Organization` is hiring the `Employee`, to which "Unblockable Advertising" can be selected. The third prompt is to select what the status of the `Employee` is. There are three choices currently (more can be added with a [feature request][issues]):
+
+* __Employed__, an average `Employee` of the `Organization`.
+* __Not Employed__, someone no longer __Employed__ by the `Organization`.
+* __Representative__, someone who is __Employed__ that represents the `Organization`.
+
+> #### Tip
+>
+> It is useful to mark ex-`Employee`s as _Not Employed_ rather than deleting their records, so that old `Job`s are still fully viewable and `Timesheet` totals are still accurate.
+
+It can be left up to the reader's interpretation whether the Graphic Designer position entails __representation__ of an `Organization`.
 
 ## Using Data
+
+==TODO:== reword to be less in-ordery
 
 Before, we were entering data into the CLInvoice system. Now we must understand how to find what was entered (or else, why enter it at all?).
 
@@ -117,3 +190,22 @@ Before, we were entering data into the CLInvoice system. Now we must understand 
 Now that we have an example `Job` open, we must log some work on it.
 
 ==TODO:== `clinvoice time`
+
+[config]: https://github.com/Iron-E/clinvoice/wiki/Usage#configuration
+[entry-employees]: https://github.com/Iron-E/clinvoice/wiki/Usage#employees
+[entry-jobs]: https://github.com/Iron-E/clinvoice/wiki/Usage#jobs
+[entry-locations]: https://github.com/Iron-E/clinvoice/wiki/Usage#locations
+[entry-organizations]: https://github.com/Iron-E/clinvoice/wiki/Usage#organizations
+[entry-persons]: https://github.com/Iron-E/clinvoice/wiki/Usage#persons
+[entry]: https://github.com/Iron-E/clinvoice/wiki/Usage#data-entry
+[intro]: https://github.com/Iron-E/clinvoice/wiki/Usage#introduction
+[issues]: https://github.com/Iron-E/clinvoice/issues
+[queries]: https://github.com/Iron-E/clinvoice/wiki/Query-Syntax
+[readme]: https://github.com/Iron-E/clinvoice/blob/master/README.md#configuration
+[using-employees]: https://github.com/Iron-E/clinvoice/wiki/Usage#employees-1
+[using-jobs]: https://github.com/Iron-E/clinvoice/wiki/Usage#jobs-1
+[using-locations]: https://github.com/Iron-E/clinvoice/wiki/Usage#locations-1
+[using-organizations]: https://github.com/Iron-E/clinvoice/wiki/Usage#organizations-1
+[using-persons]: https://github.com/Iron-E/clinvoice/wiki/Usage#persons-1
+[using]: https://github.com/Iron-E/clinvoice/wiki/Usage#using-data
+[working]: https://github.com/Iron-E/clinvoice/wiki/Usage#logging-work-hours
