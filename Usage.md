@@ -194,8 +194,19 @@ After running this command, one may execute `clinvoice config` to verify that th
 
 ### `Job`s
 
-==TODO:== `clinvoice retrieve job --close`
-==TODO:== `clinvoice retrieve job --export`
+A `Job` may be closed for several reasons. One might be so that users cannot add any more `Timesheet`s (covered in [another section][working]), or so that the date which the `Job` was finalized can be shown on the exported `Job` (covered later in this section). To close an open `Job`, execute `clinvoice retrieve job --close`. This will filter out closed `Job`s to make finding what you are working on easier to do. If you want to re-open a `Job` to add more `Timesheet`s, execute `clinvoice retrieve job --reopen` and select that same `Job` again. This will unset the date of closing until the `clinvoice retrieve job --close` operation is executed again.
+
+> #### Note
+>
+> While one can simply `clinvoice retrieve --update job` to close or re-open a `Job`, these operations are performed so frequently that they have been given their own flags.
+
+To export a `Job` before sending it to a client, you can run `clinvoice retrieve job --export <target>`. This will output a file with the `<target>`'s file extension (typically Markdown and ".md" respectively) with a name as follows:
+
+```ungram
+ClientName '--' JobNumber '.' ExportTargetFileExtension
+```
+
+For example, if the client's name is "Walmart", the `Job` number is "00000000-0000-0000-0000-000000000000", and the export target is Markdown, the output filename will be "Walmart--00000000-0000-0000-0000-000000000000.md".
 
 ## Logging Work Hours
 
