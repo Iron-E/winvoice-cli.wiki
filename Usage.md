@@ -129,8 +129,6 @@ clinvoice create person 'Reggie Pineda'
 
 ### `Employee`s
 
-==TODO:== reword to be less in-ordery
-
 `Employee`s can be created with the `clinvoice create employee` command. The operation requires at least one `Organization` and `Person` before execution. With each command, prompts will appear to query and select the `Person` which is represented by the `Employee` and the `Organization` where they work. For more information, see `clinvoice help create employee`.
 
 The previous sections on this page have only established [one `Organization`][entry-organizations]. To show how multiple `Organizations` interact on a `Job`, another `Organization` must be created so that this `Employee` can work for them:
@@ -171,12 +169,28 @@ This section covers how data which is already present in the CLInvoice system ca
 
 ### `Location`s
 
-==TODO:== `clinvoice retrieve location --create-inner`
+This section should be read after the section on [creating `Location`s][entry-locations]. The argument for `clinvoice retrieve location --create-inner` has the same structure as the argument to `clinvoice create location`. For example, execute the following command:
+
+```sh
+clinvoice retrieve location --create-inner Milton Ontario Canada
+```
+
+Then, using the ["North America"][entry-locations] `Location`, we can enter the following query:
+
+```yaml
+---
+name:
+  condition: EqualTo
+  value: "North America"
+```
+
+Then, select the `Location` which appears in the prompt. This will create "Milton, Ontario, Canada, North America" as a `Location`.
 
 ### `Employee`s
 
-==TODO:== `clinvoice retrieve employee --set-default`
-==TODO:== `clinvoice retrieve employee --default`
+It was mentioned in the [README][readme] that there is a setting (`[employee] default_id`) which should not be set manually. This setting should be set through the `clinvoice retrieve employee --set-default` operation. To do this, retrieve number `Employee` (as would be done with other `clinvoice retrieve` operations) and then CLInvoice will set that `Employee`'s ID to the `default_id` field.
+
+After running this command, one may execute `clinvoice config` to verify that the `[employee] default_id` has been updated. Additionally, the `clinvoice retrieve employee --default` will select this same `Employee` on-demand.
 
 ### `Job`s
 
