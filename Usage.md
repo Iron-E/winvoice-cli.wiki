@@ -145,7 +145,12 @@ The following command can be used to create a Graphic Designer:
 clinvoice create employee 'Graphic Designer'
 ```
 
-Three prompts will appear for this command. The first is for the `Person` represented by the `Employee`— ["Reggie Pineda"][entry-persons] can be selected. The second is for which `Organization` is hiring the `Employee`, to which "Unblockable Advertising" can be selected. The third prompt is to select what the status of the `Employee` is. There are three choices currently (more can be added with a [feature request][issues]):
+Four prompts will appear for this command.
+
+1. Which `Organization` is hiring the `Employee`, to which "Unblockable Advertising" can be selected.
+2. Which `Person` represented by the `Employee`— ["Reggie Pineda"][entry-persons] can be selected.
+3. An interactive prompt to add contact information for the `Employee`, which will be optionally shown on exported `Job`s.
+4. Select what the status of the `Employee` is. There are three choices currently (more can be added with a [feature request][issues]):
 
 * __Employed__, an average `Employee` of the `Organization`.
 * __Not Employed__, someone no longer __Employed__ by the `Organization`.
