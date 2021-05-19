@@ -149,12 +149,14 @@ Four prompts will appear for this command.
 
 1. Which `Organization` is hiring the `Employee`, to which "Unblockable Advertising" can be selected.
 2. Which `Person` represented by the `Employee`— ["Reggie Pineda"][entry-persons] can be selected.
-3. An interactive prompt to add contact information for the `Employee`, which will be optionally shown on exported `Job`s.
+3. An interactive prompt to add contact information for the `Employee`. Each piece of contact information has the following properties:
+	* A label. This helps to give the information context.
+	* A `Location`, `Phone`, or `Email` field.
+	* A flag to specify whether the information should be publicly shown on exported `Job`s.
 4. Select what the status of the `Employee` is. There are three choices currently (more can be added with a [feature request][issues]):
-
-* __Employed__, an average `Employee` of the `Organization`.
-* __Not Employed__, someone no longer __Employed__ by the `Organization`.
-* __Representative__, someone who is __Employed__ that represents the `Organization`.
+	* __Employed__, an average `Employee` of the `Organization`.
+	* __Not Employed__, someone no longer __Employed__ by the `Organization`.
+	* __Representative__, someone who is __Employed__ that represents the `Organization`.
 
 > #### Tip
 >
