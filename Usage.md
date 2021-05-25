@@ -195,9 +195,19 @@ Then, select the `Location` which appears in the prompt. This will create "Milto
 
 ### `Employee`s
 
-It was mentioned in the [README][readme] that there is a setting (`[employee] default_id`) which should not be set manually. This setting should be set through the `clinvoice retrieve employee --set-default` operation. To do this, retrieve number `Employee` (as would be done with other `clinvoice retrieve` operations) and then CLInvoice will set that `Employee`'s ID to the `default_id` field.
+It was mentioned in the [README][readme] that there is a setting (`[employee] default_id`) which should not be set manually. This setting should be set through the following command:
 
-After running this command, one may execute `clinvoice config` to verify that the `[employee] default_id` has been updated. Additionally, the `clinvoice retrieve employee --default` will select this same `Employee` on-demand.
+```sh
+clinvoice retrieve employee --set-default
+```
+
+Executing the above command will prompt the user to query (as would be done with other `clinvoice retrieve` operations) for an `Employee`. If more than one `Employee` is returned by the query, the user will be prompted to select which one should be set to the default. Then, CLInvoice will set that `Employee`'s ID to the `default_id` field. After running this command, one may execute `clinvoice config` to verify that the `[employee] default_id` has been updated.
+
+Additionally, this `Employee` can be retrieved any time with the following command:
+
+```sh
+clinvoice retrieve employee --default
+```
 
 ### `Job`s
 
@@ -223,9 +233,34 @@ In CLInvoice, `Timesheet`s are used to track what work was done on a `Job`, at w
 
 * The start and end time are automatically set using `clinvoice time start` and `clinvoice time stop`, and rounded to the nearest [interval][readme] from the config.
 	* This prevents having to remember what time work was performed during, and round up or down to the client's preference.
+	* Some prefer to estimate the time spent on a `Job`, and work in parallel on multiple things at once. This causes the time recorded to not accurately reflect what work has been done.
 * CLInvoice prompts the user for what work was done immediately after finishing.
 	* This removes any chance of not remembering exactly what was done, which would invalidate most of the use in having detailed reports.
-* TODO: more advantages
+	* Creating a detailed work log increases accountability, and allows others to see what work has already been done on a project.
+
+To begin working on a `Job`, run the following command:
+
+```sh
+clinvoice time --default start
+```
+
+This will raise a query prompt for the user to search the `Job` that they are working on.
+
+> ### Note
+>
+> Only open `Job`s accept new work!
+
+If you did not pass the `--default` flag, then a prompt will appear to select which `Employee` is working on the `Job`. This is generally unecessary, unless sharing your computer with another `Employee`.
+
+After this, do any work which is necessary on the `Job`. When you are ready to stop working, run the following command:
+
+```sh
+clinvoice time --default stop
+```
+
+This command will also prompt the user to query the `Job` they are working on. After selecting the `Job`, a prompt will appear to select which active `Timesheet` to stop. If `--default` is not passed, active `Timesheet`s for all `Employee`s are shown. With `--default`, only `Timesheet`s for the default `Employee` are shown.
+
+After selecting the `Timesheet`, users must enter the work which was done in the time since starting the `Timesheet`. From here, they can optionally enter any `Expense`s which were incurred (e.g. gas for travel, paying a newspaper to place an ad, etc). These `Expenses` will be billed to the client `Organization` when exporting the `Job`.
 
 [config]: https://github.com/Iron-E/clinvoice/wiki/Usage#configuration
 [entry-employees]: https://github.com/Iron-E/clinvoice/wiki/Usage#employees
