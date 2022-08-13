@@ -1,6 +1,4 @@
-# Usage
-
-## Index
+# Index
 
 1. [Quick Links][quick-links]
 2. [Introduction][intro]
@@ -10,7 +8,7 @@
 6. [Retrieving Data][retrieve]
 7. [Updating Data][update]
 
-## Quick Links
+# Quick Links
 
 * [Configuration options][doc-config]
 * [Duration syntax][doc-humantime-duration]
@@ -33,13 +31,13 @@
 	* [Timesheet][doc-schema-timesheet]
 * [Supported currencies][doc-money-currencies]
 
-## Introduction
+# Introduction
 
 CLInvoice's purpose is to store, manipulate, and search for information about work (i.e. timesheets) which is done on jobs at the behest of a client organization. At the completion of a job, an invoice may be exported which automatically calculates the amount owed by the client; this is based on any expenses, and the amount of time spent working (given an hourly rate).
 
 Following along in order should
 
-## Setup
+# Setup
 
 Before using CLInvoice:
 
@@ -50,21 +48,21 @@ Before exporting jobs with CLInvoice:
 
 1. Make sure the `[organizations] employer_id` configuration setting is set— see `clinvoice help retrieve organization`.
 
-## Creating Data
+# Creating Data
 
 The following section gives instruction on how to use CLInvoice to store new information.
 
-> ### Note
+> ## Note
 >
 > All text entered into CLInvoice is case-sensitive; if you type "jImBo", it _will_ be recorded as such.
 
-> ### Note
+> ## Note
 >
 > The `clinvoice create job --objectives`, `clinvoice create job --notes`, `clinvoice create timesheet --work-notes` should all use consistent syntax for a supported [export format][doc-export-foramt].
 
 See `clinvoice help create` for more information.
 
-### Contacts
+## Contacts
 
 This command:
 
@@ -96,7 +94,7 @@ clinvoice create contact '@my_username' --label 'PayPal'
 
 See `clinvoice help create contact` for more information.
 
-### Employees
+## Employees
 
 This command creates an employed employee, "Jerry Seinfeld", who is a comedian:
 
@@ -106,7 +104,7 @@ clinvoice create employee --name 'Jerry Seinfeld' --status Employed --title Come
 
 See `clinvoice help create employee` for more information.
 
-### Locations
+## Locations
 
 This command creates "Phoenix, Arizona":
 
@@ -114,7 +112,7 @@ This command creates "Phoenix, Arizona":
 clinvoice create location Phoenix Arizona
 ```
 
-> #### Note
+> ### Note
 >
 > The following commands will prompt you to search for an existing location using a [condition][doc-match-location].
 
@@ -152,12 +150,12 @@ clinvoice create location Arizona --inside --outside
 
 See `clinvoice help create location` for more information.
 
-### Organizations
+## Organizations
 
 This command:
 
-* creates an organization named "My Company"; and
-* prompts you to search for its location using a [condition][doc-match-location]:
+* creates an organization named "My Company", and
+* prompts you to search for its location using a [condition][doc-match-location].
 
 ```sh
 clinvoice create organization --name 'My Company'
@@ -165,7 +163,7 @@ clinvoice create organization --name 'My Company'
 
 This command:
 
-* creates an organization named "My Company"; and
+* creates an organization named "My Company", and
 * reads the [condition][doc-match-location] for its location from the file specified.
 
 ```sh
@@ -174,14 +172,14 @@ clinvoice create organization --location path/to/file.yaml --name 'My Company'
 
 See `clinvoice help create organization` for more information.
 
-### Jobs
+## Jobs
 
 This command:
 
 * creates a new job with an hourly rate of 20.00 USD (see the list of [supported currencies][doc-money-currencies]), and objectives;
-* counts work towards the hourly rate in increments of time from the `[jobs] default_increment` setting.
-* prompts you to search for the client organization using a [condition][doc-match-organization];
-* set its open date to "now"; and
+* counts work towards the hourly rate in increments of time from the `[jobs] default_increment` setting;
+* prompts you to search for the client organization using a [condition][doc-match-organization]; and
+* set its open date to "now".
 
 ```sh
 clinvoice create job \
@@ -269,12 +267,12 @@ clinvoice create job \
 
 See `clinvoice help create job` for more information.
 
-### Timesheets
+## Timesheets
 
 This command:
 
-* creates a new timesheet where work began "now";
-* prompts you to serach for the employee doing the work with a [condition][doc-match-employee]; and
+* creates a new timesheet where work began "now",
+* prompts you to serach for the employee doing the work with a [condition][doc-match-employee], and
 * prompts you to search for the job which the work is being done for with a [condition][doc-match-job].
 
 ```sh
@@ -331,7 +329,7 @@ clinvoice create timesheet --work-notes '* Delivered the item to the client'
 
 See `clinvoice help create timesheet` for more information.
 
-### Expenses
+## Expenses
 
 This command creates a travel expense
 
@@ -357,17 +355,17 @@ clinvoice create expense \
   --timesheet path/to/file.yaml
 ```
 
-## Deleting Data
+# Deleting Data
 
 The following section gives instruction on how to use CLInvoice to remove existing information.
 
-> ### Note
+> ## Note
 >
 > By default, `clinvoice delete` will prompt you to enter a [condition][quick-links].
 >
 > To reuse one you have already written, save it to a file and run `clinvoice delete -m path/to/file.yaml` as your base command (e.g. `clinvoice delete -m path/to/file.yaml location`).
 
-> ### Note
+> ## Note
 >
 > `clinvoice delete` will prevent deleting any information which is being referenced by other information.
 >
@@ -375,11 +373,11 @@ The following section gives instruction on how to use CLInvoice to remove existi
 
 See `clinvoice help delete` for more information.
 
-## Retrieving Data
+# Retrieving Data
 
 The following section gives instruction on how to use CLInvoice to retrieve existing information.
 
-> ### Note
+> ## Note
 >
 > By default, `clinvoice retrieve` will prompt you to enter a [condition][quick-links].
 >
@@ -387,7 +385,7 @@ The following section gives instruction on how to use CLInvoice to retrieve exis
 
 See `clinvoice help retrieve` for more information. Below are the `clinvoice retrieve` operations which have special options, and examples of their use.
 
-### Employees
+## Employees
 
 This command (ignoring `clinvoice retrieve -m`)  retrieves the employee specified by the `[employees] id` setting:
 
@@ -403,7 +401,7 @@ clinvoice retrieve employee --set-default
 
 See `clinvoice help retrieve employee` for more information.
 
-### Jobs
+## Jobs
 
 This command prompts you to search for jobs using a [condition][doc-match-job], then exports the selected jobs to the format specified:
 
@@ -425,7 +423,7 @@ clinvoice retrieve job --export markdown --output-dir ./invoices
 
 See `clinvoice help retrieve job` for more information.
 
-### Organizations
+## Organizations
 
 This command (ignoring `clinvoice retrieve -m`)  retrieves the organization specified by the `[organizations] employer_id` setting:
 
@@ -441,11 +439,11 @@ clinvoice retrieve organization --set-employer
 
 See `clinvoice help retrieve organization` for more information.
 
-## Updating Data
+# Updating Data
 
 The following section gives instruction on how to use CLInvoice to change existing information.
 
-> ### Note
+> ## Note
 >
 > By default, `clinvoice update` will prompt you to enter a [condition][quick-links].
 >
@@ -454,7 +452,7 @@ The following section gives instruction on how to use CLInvoice to change existi
 A given record might be presented for editing like so:
 
 ```yaml
-# Make any desired edits to the Employee
+ Make any desired edits to the Employee
 
 ---
 name: My Name
@@ -473,7 +471,7 @@ title: CEO
 
 See `clinvoice help update` for more information. Below are the `clinvoice update` operations which have special options, and examples of their use.
 
-### Employees
+## Employees
 
 This command prompts you to update the employee specified by the `[employees] id` setting.
 
@@ -481,7 +479,7 @@ This command prompts you to update the employee specified by the `[employees] id
 clinvoice update employee --default
 ```
 
-### Jobs
+## Jobs
 
 This command prompts you to search for jobs with a [condition][doc-match-job], then sets their date of completion to the current day.
 
@@ -507,7 +505,7 @@ This command prompts you to search for jobs with a [condition][doc-match-job], t
 clinvoice update job --invoice-paid
 ```
 
-### Organizations
+## Organizations
 
 This command prompts you to update the employee specified by the `[organizations] employer_id` setting.
 
@@ -515,7 +513,7 @@ This command prompts you to update the employee specified by the `[organizations
 clinvoice update organization --employer
 ```
 
-### Timesheets
+## Timesheets
 
 This command prompts you to search for timesheets with a [condition][doc-match-timesheet], then sets the time that the work session concluded to now:
 
@@ -530,6 +528,7 @@ clinvoice update timesheet --restart
 ```
 
 [create]: #Creating-Data
+[delete]: #Deleting-Data
 [doc-config]: https://docs.rs/clinvoice-config/latest/clinvoice_config/struct.Config.html
 [doc-export-format]: https://docs.rs/clinvoice-export/latest/clinvoice_export/enum.Format.html
 [doc-humantime-duration]: https://docs.rs/humantime/latest/humantime/fn.parse_duration.html
@@ -540,14 +539,14 @@ clinvoice update timesheet --restart
 [doc-match-location]: https://docs.rs/clinvoice-match/latest/clinvoice_match/struct.MatchLocation.html#YAML
 [doc-match-organization]: https://docs.rs/clinvoice-match/latest/clinvoice_match/struct.MatchOrganization.html#YAML
 [doc-match-timesheet]: https://docs.rs/clinvoice-match/latest/clinvoice_match/struct.MatchTimesheet.html#YAML
-[doc-money-currencies]: https://docs.rs/money2/latest/money2/enum.Currencies.html
+[doc-money-currencies]: https://docs.rs/money2/latest/money2/enum.Currency.html
+[doc-schema-contact]: https://docs.rs/clinvoice-schema/latest/clinvoice_schema/struct.Contact.html
 [doc-schema-employee]: https://docs.rs/clinvoice-schema/latest/clinvoice_schema/struct.Employee.html
 [doc-schema-expense]: https://docs.rs/clinvoice-schema/latest/clinvoice_schema/struct.Expense.html
 [doc-schema-job]: https://docs.rs/clinvoice-schema/latest/clinvoice_schema/struct.Job.html
 [doc-schema-location]: https://docs.rs/clinvoice-schema/latest/clinvoice_schema/struct.Location.html
 [doc-schema-organization]: https://docs.rs/clinvoice-schema/latest/clinvoice_schema/struct.Organization.html
 [doc-schema-timesheet]: https://docs.rs/clinvoice-schema/latest/clinvoice_schema/struct.Timesheet.html
-[doc-terms-contact]: https://docs.rs/clinvoice-schema/latest/clinvoice_schema/struct.Contact.html
 [intro]: #Introduction
 [quick-links]: #Quick-Links
 [retrieve]: #Retrieving-Data
